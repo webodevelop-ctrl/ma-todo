@@ -11,8 +11,13 @@ function afficher(liste) {
   for (const t of [...aFaire, ...faites]) {
     console.log(`  [${t.faite ? "x" : " "}] ${t.id}. ${t.titre}`);
   }
-  const restantes = aFaire.length;
-  console.log(`Tâches restantes : ${restantes}`);
+  compterRestantes(liste);
+}
+
+function compterRestantes(liste) {
+  const restantes = liste.filter((t) => !t.faite).length;
+  console.log(`${restantes} tâche(s) restante(s)`);
+  return restantes;
 }
 
 function supprimer(liste, id) {
@@ -47,4 +52,11 @@ if (require.main === module) {
   afficher(taches);
 }
 
-module.exports = { taches, afficher, supprimer, renommerTache, marquerFaite };
+module.exports = {
+  taches,
+  afficher,
+  compterRestantes,
+  supprimer,
+  renommerTache,
+  marquerFaite,
+};
