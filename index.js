@@ -19,8 +19,32 @@ function supprimer(liste, id) {
   return liste.filter((t) => t.id !== id);
 }
 
+function renommerTache(id, titre) {
+  if (typeof titre !== "string" || titre.trim() === "") {
+    console.error("Titre vide : renommage refusé.");
+    return false;
+  }
+  const tache = taches.find((t) => t.id === id);
+  if (!tache) {
+    console.error(`Tâche introuvable : id ${id}.`);
+    return false;
+  }
+  tache.titre = titre.trim();
+  return true;
+}
+
+function marquerFaite(id) {
+  const tache = taches.find((t) => t.id === id);
+  if (!tache) {
+    console.error(`Tâche introuvable : id ${id}.`);
+    return false;
+  }
+  tache.faite = true;
+  return true;
+}
+
 if (require.main === module) {
   afficher(taches);
 }
 
-module.exports = { taches, afficher, supprimer };
+module.exports = { taches, afficher, supprimer, renommerTache, marquerFaite };
