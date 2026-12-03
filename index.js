@@ -14,6 +14,12 @@ function afficher(liste) {
   compterRestantes(liste);
 }
 
+/**
+ * Compte les tâches non faites de la liste et affiche le total dans la console.
+ *
+ * @param {{ id: number, titre: string, faite: boolean }[]} liste - Les tâches à examiner.
+ * @returns {number} Le nombre de tâches restantes.
+ */
 function compterRestantes(liste) {
   const restantes = liste.filter((t) => !t.faite).length;
   console.log(`${restantes} tâche(s) restante(s)`);
