@@ -8,6 +8,14 @@ Mini-projet Node.js : affiche une petite liste de tâches stockée en mémoire.
 npm start
 ```
 
+## Page web
+
+```sh
+npm run web
+```
+
+Ouvrir ensuite <http://localhost:3000>. Le serveur n'écoute qu'en local ; la variable `PORT` permet de changer de port.
+
 ## Fonctions
 
 ### `marquerFaite(id)`

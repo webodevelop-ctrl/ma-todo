@@ -13,6 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Tiny Node.js project (CommonJS):
 - `index.js`: `taches`, an in-memory array of `{ id, titre, faite }` objects (nothing is persisted; data resets on every run), plus `afficher(liste)`, `supprimer(liste, id)` and `renommerTache(id, titre)`, all exported with `module.exports`. `afficher(taches)` runs only when the file is executed directly (`require.main === module`).
 - `index.test.js`: `node:test` tests for the exported functions.
+- `web.js`: read-only web page listing `taches`, served with `node:http` on `127.0.0.1` (`npm run web`, port 3000 or `PORT`); tests in `web.test.js`.
 - `components/`: React example components (`TodoItem.jsx`, `TodoList.jsx`) with their `.test.jsx` files; the Node test runner does not run them.
 - `.claude/`: shared project settings (permissions, hooks), project skills and subagents.
 
