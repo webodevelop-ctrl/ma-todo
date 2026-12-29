@@ -1,0 +1,11 @@
+{
+  "name": "ma-todo",
+  "version": "1.0.0",
+  "description": "Une petite liste de tâches en mémoire",
+  "type": "module",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "start": "node index.js"
+  }
+}
