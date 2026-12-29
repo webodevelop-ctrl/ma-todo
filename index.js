@@ -1,4 +1,4 @@
-const taches = [
+export const taches = [
   { id: 1, titre: 'Faire les courses', fait: false },
   { id: 2, titre: 'Répondre aux e-mails', fait: true },
   { id: 3, titre: 'Apprendre les modules ES', fait: false },
@@ -14,6 +14,14 @@ function afficherTaches(liste) {
   }
 
   console.log(`Tâches restantes : ${aFaire.length}`);
+}
+
+export function supprimerTache(id) {
+  const index = taches.findIndex((tache) => tache.id === id);
+  if (index === -1) return false;
+
+  taches.splice(index, 1);
+  return true;
 }
 
 afficherTaches(taches);
